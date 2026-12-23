@@ -13,6 +13,12 @@ class ManaReplacer
 	var $text;
 
 	var $pairs = array(
+		'w/p' => 'wp',
+		'u/p' => 'up',
+		'b/p' => 'bp',
+		'r/p' => 'rp',
+		'g/p' => 'gp',
+		
 		'wp'  => 'wp',
 		'up'  => 'up',
 		'bp'  => 'bp',
