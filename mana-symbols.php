@@ -4,7 +4,7 @@ Plugin Name: Mana Symbols
 Plugin URI: 
 Description: Replace shortcodes with Magic: The Gathering mana symbols.
 Author: beatrepeat
-Version: 0.1
+Version: 0.2
 Author URI: mailto:Tim.Glushkov@gmail.com
 */
 
@@ -49,6 +49,18 @@ class ManaReplacer
 		'r/u' => 'ur',
 		'w/r' => 'rw',
 
+		'c/w' => 'cw',
+		'c/u' => 'cu',
+		'c/b' => 'cb',
+		'c/r' => 'cr',
+		'c/g' => 'cg',
+
+		'w/c' => 'cw',
+		'u/c' => 'cu',
+		'b/c' => 'cb',
+		'r/c' => 'cr',
+		'g/c' => 'cg',
+
 		'20'  => '20',
 		'19'  => '19',
 		'18'  => '18',
@@ -79,6 +91,8 @@ class ManaReplacer
 		'r'   => 'r',
 		'g'   => 'g',
 
+		'c'   => 'c',
+		'e'   => 'e',
 		'q'   => 'q',
 		't'   => 't',
 		's'   => 's',
@@ -98,7 +112,7 @@ class ManaReplacer
 
 	function replace() {
 		return preg_replace_callback(
-			'/\{([wubrgxypqts\/0-9]+)\}/i',
+			'/\{([wubrgcexypqts\/0-9]+)\}/i',
 			array($this, 'to_symbols'),
 			$this->text
 		);
@@ -107,7 +121,7 @@ class ManaReplacer
 
 function mana_symbols_css()  
 {  
-	wp_register_style('mana-symbols', plugins_url('mana-symbols.css', __FILE__));
+	wp_register_style('mana-symbols', plugins_url('mana-symbols.css', __FILE__), array(), '0.2');
 	wp_enqueue_style('mana-symbols');
 }
 
