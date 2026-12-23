@@ -120,7 +120,7 @@ class ManaReplacer
 
 	function replace() {
 		return preg_replace_callback(
-			'/\{([wubrgcexypqts\/0-9]+)\}/i',
+			'/<[^<>]*>(*SKIP)(*FAIL)|\{([wubrgcexypqts\/0-9]+)\}/i',
 			array($this, 'to_symbols'),
 			$this->text
 		);
