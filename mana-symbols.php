@@ -8,6 +8,8 @@ Version: 0.2
 Author URI: mailto:Tim.Glushkov@gmail.com
 */
 
+if (!defined('ABSPATH')) exit;
+
 class ManaReplacer
 {
 	var $text;
